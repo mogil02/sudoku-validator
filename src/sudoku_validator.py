@@ -44,3 +44,20 @@ class SudokuValidator:
                 return False
 
         return True
+    
+    def has_valid_block(self, field, start_row, start_col):
+        block = []
+
+        for row in range(start_row, start_row + 3):
+            for col in range(start_col, start_col + 3):
+                block.append(field[row][col])
+
+        return len(block) == len(set(block))
+
+    def has_valid_blocks(self, field):
+        for start_row in range(0, 9, 3):
+            for start_col in range(0, 9, 3):
+                if not self.has_valid_block(field, start_row, start_col):
+                    return False
+
+        return True
