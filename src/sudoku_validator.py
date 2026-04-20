@@ -61,3 +61,18 @@ class SudokuValidator:
                     return False
 
         return True
+
+    def is_valid(self, field):
+        if not self.has_valid_size(field):
+            return False
+        if not self.has_valid_values(field):
+            return False
+        if not self.has_valid_rows(field):
+            return False
+        if not self.has_valid_columns(field):
+            return False
+        if not self.has_valid_blocks(field):
+            return False
+
+        return True
+    

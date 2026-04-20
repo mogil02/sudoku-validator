@@ -239,3 +239,60 @@ def test_field_with_invalid_block_is_invalid():
 
     assert validator.has_valid_blocks(field) is False
     
+
+def test_valid_sudoku_field_is_valid():
+    field = [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        [4, 5, 6, 7, 8, 9, 1, 2, 3],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 3, 4, 5, 6, 7, 8, 9, 1],
+        [5, 6, 7, 8, 9, 1, 2, 3, 4],
+        [8, 9, 1, 2, 3, 4, 5, 6, 7],
+        [3, 4, 5, 6, 7, 8, 9, 1, 2],
+        [6, 7, 8, 9, 1, 2, 3, 4, 5],
+        [9, 1, 2, 3, 4, 5, 6, 7, 8],
+    ]
+    validator = SudokuValidator()
+
+    assert validator.is_valid(field) is True
+
+
+def test_field_with_invalid_size_is_invalid():
+    field = [[1 for _ in range(8)] for _ in range(9)]
+    validator = SudokuValidator()
+
+    assert validator.is_valid(field) is False
+
+
+def test_field_with_invalid_values_is_invalid():
+    field = [
+        [1, 2, 3, 4, 5, 6, 7, 8, 10],
+        [4, 5, 6, 7, 8, 9, 1, 2, 3],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 3, 4, 5, 6, 7, 8, 9, 1],
+        [5, 6, 7, 8, 9, 1, 2, 3, 4],
+        [8, 9, 1, 2, 3, 4, 5, 6, 7],
+        [3, 4, 5, 6, 7, 8, 9, 1, 2],
+        [6, 7, 8, 9, 1, 2, 3, 4, 5],
+        [9, 1, 2, 3, 4, 5, 6, 7, 8],
+    ]
+    validator = SudokuValidator()
+
+    assert validator.is_valid(field) is False
+
+
+def test_field_with_invalid_row_is_invalid_in_full_check():
+    field = [
+        [1, 2, 3, 4, 5, 6, 7, 8, 8],
+        [4, 5, 6, 7, 8, 9, 1, 2, 3],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 3, 4, 5, 6, 7, 8, 9, 1],
+        [5, 6, 7, 8, 9, 1, 2, 3, 4],
+        [8, 9, 1, 2, 3, 4, 5, 6, 7],
+        [3, 4, 5, 6, 7, 8, 9, 1, 2],
+        [6, 7, 8, 9, 1, 2, 3, 4, 5],
+        [9, 1, 2, 3, 4, 5, 6, 7, 8],
+    ]
+    validator = SudokuValidator()
+
+    assert validator.is_valid(field) is False
