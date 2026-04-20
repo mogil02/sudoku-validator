@@ -103,3 +103,72 @@ def test_field_with_invalid_row_is_invalid():
 
     assert validator.has_valid_rows(field) is False
 
+
+def test_column_without_duplicates_is_valid():
+    field = [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        [4, 5, 6, 7, 8, 9, 1, 2, 3],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 3, 4, 5, 6, 7, 8, 9, 1],
+        [5, 6, 7, 8, 9, 1, 2, 3, 4],
+        [8, 9, 1, 2, 3, 4, 5, 6, 7],
+        [3, 4, 5, 6, 7, 8, 9, 1, 2],
+        [6, 7, 8, 9, 1, 2, 3, 4, 5],
+        [9, 1, 2, 3, 4, 5, 6, 7, 8],
+    ]
+    validator = SudokuValidator()
+
+    assert validator.has_valid_column(field, 0) is True
+
+
+def test_column_with_duplicates_is_invalid():
+    field = [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        [1, 5, 6, 7, 8, 9, 1, 2, 3],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 3, 4, 5, 6, 7, 8, 9, 1],
+        [5, 6, 7, 8, 9, 1, 2, 3, 4],
+        [8, 9, 1, 2, 3, 4, 5, 6, 7],
+        [3, 4, 5, 6, 7, 8, 9, 1, 2],
+        [6, 7, 8, 9, 1, 2, 3, 4, 5],
+        [9, 1, 2, 3, 4, 5, 6, 7, 8],
+    ]
+    validator = SudokuValidator()
+
+    assert validator.has_valid_column(field, 0) is False
+
+
+def test_all_columns_without_duplicates_are_valid():
+    field = [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        [4, 5, 6, 7, 8, 9, 1, 2, 3],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 3, 4, 5, 6, 7, 8, 9, 1],
+        [5, 6, 7, 8, 9, 1, 2, 3, 4],
+        [8, 9, 1, 2, 3, 4, 5, 6, 7],
+        [3, 4, 5, 6, 7, 8, 9, 1, 2],
+        [6, 7, 8, 9, 1, 2, 3, 4, 5],
+        [9, 1, 2, 3, 4, 5, 6, 7, 8],
+    ]
+    validator = SudokuValidator()
+
+    assert validator.has_valid_columns(field) is True
+
+
+def test_field_with_invalid_column_is_invalid():
+    field = [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        [1, 5, 6, 7, 8, 9, 2, 3, 4],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 3, 4, 5, 6, 7, 8, 9, 1],
+        [5, 6, 7, 8, 9, 1, 3, 4, 2],
+        [8, 9, 1, 2, 3, 4, 5, 6, 7],
+        [3, 4, 5, 6, 7, 8, 9, 1, 2],
+        [6, 7, 8, 9, 1, 2, 4, 5, 3],
+        [9, 1, 2, 3, 4, 5, 6, 7, 8],
+    ]
+    validator = SudokuValidator()
+
+    assert validator.has_valid_columns(field) is False
+
+    

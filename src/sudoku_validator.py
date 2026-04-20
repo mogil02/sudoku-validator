@@ -30,3 +30,17 @@ class SudokuValidator:
 
         return True
     
+    def has_valid_column(self, field, column_index):
+        column = []
+        for row in field:
+            column.append(row[column_index])
+
+        return len(column) == len(set(column))
+
+
+    def has_valid_columns(self, field):
+        for column_index in range(9):
+            if not self.has_valid_column(field, column_index):
+                return False
+
+        return True
