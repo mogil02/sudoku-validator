@@ -55,3 +55,51 @@ def test_field_with_string_value_is_invalid():
     validator = SudokuValidator()
 
     assert validator.has_valid_values(field) is False
+
+def test_row_without_duplicates_is_valid():
+    row = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    validator = SudokuValidator()
+
+    assert validator.has_valid_row(row) is True
+
+
+def test_row_with_duplicates_is_invalid():
+    row = [1, 2, 3, 4, 5, 6, 7, 8, 8]
+    validator = SudokuValidator()
+
+    assert validator.has_valid_row(row) is False
+
+
+def test_all_rows_without_duplicates_are_valid():
+    field = [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9],
+        [4, 5, 6, 7, 8, 9, 1, 2, 3],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 3, 4, 5, 6, 7, 8, 9, 1],
+        [5, 6, 7, 8, 9, 1, 2, 3, 4],
+        [8, 9, 1, 2, 3, 4, 5, 6, 7],
+        [3, 4, 5, 6, 7, 8, 9, 1, 2],
+        [6, 7, 8, 9, 1, 2, 3, 4, 5],
+        [9, 1, 2, 3, 4, 5, 6, 7, 8],
+    ]
+    validator = SudokuValidator()
+
+    assert validator.has_valid_rows(field) is True
+
+
+def test_field_with_invalid_row_is_invalid():
+    field = [
+        [1, 2, 3, 4, 5, 6, 7, 8, 8],
+        [4, 5, 6, 7, 8, 9, 1, 2, 3],
+        [7, 8, 9, 1, 2, 3, 4, 5, 6],
+        [2, 3, 4, 5, 6, 7, 8, 9, 1],
+        [5, 6, 7, 8, 9, 1, 2, 3, 4],
+        [8, 9, 1, 2, 3, 4, 5, 6, 7],
+        [3, 4, 5, 6, 7, 8, 9, 1, 2],
+        [6, 7, 8, 9, 1, 2, 3, 4, 5],
+        [9, 1, 2, 3, 4, 5, 6, 7, 8],
+    ]
+    validator = SudokuValidator()
+
+    assert validator.has_valid_rows(field) is False
+

@@ -20,4 +20,13 @@ class SudokuValidator:
 
         return True
     
+    def has_valid_row(self, row):
+        return len(row) == len(set(row))
+
+    def has_valid_rows(self, field):
+        for row in field:
+            if not self.has_valid_row(row):
+                return False
+
+        return True
     
